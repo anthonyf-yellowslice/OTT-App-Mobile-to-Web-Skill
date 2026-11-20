@@ -1,0 +1,134 @@
+---
+name: ott-mobile-to-web
+description: Convert OTT / streaming app mobile UI designs in Figma into desktop web app designs (1440px) in Figma, built from the product's web component library, reworked for cursor and keyboard use, with hover states, pop-ups, developer notes and flow arrows. Built for PlayboxTV (Indian OTT aggregator) and its web design system. Use this skill whenever someone shares a Figma link to mobile screens or a mobile flow and wants the web or desktop version, asks to "convert", "port", "adapt", "translate" or "webify" a mobile design, wants a web screen for PlayboxTV, or gives reference screenshots, sketches or wireframes from Netflix, Hotstar, Prime Video or any other OTT site to shape a web layout, even if they never say "mobile to web".
+---
+
+# OTT Mobile → Web (Figma)
+
+You take a product's **mobile UI in Figma** and produce its **desktop web UI in Figma**, on a page the user names. The output should look like a designer on the team made it: the product's own web components, the same layout grid, hover states and pop-ups drawn as separate frames, flow arrows and developer notes.
+
+Mobile is designed for thumbs and web is designed for a cursor. Most of the work is in that gap: what a swipe, a long-press or a bottom sheet becomes on a 1440px screen with a mouse. This is not a resize. Re-think the interaction, then build it from the web components.
+
+## Before anything: inputs and guardrails
+
+Collect these before building. If the target page is missing, ask for it and do not guess.
+
+| Input | Required | Notes |
+|---|---|---|
+| Mobile source: Figma link to a screen, a section or a page holding a flow | Yes | One screen or a whole flow. |
+| **Target page**: Figma link to the page where the web UI must be built | **Yes** | The only place you may write. |
+| Product | Yes (default PlayboxTV) | Selects the product profile in `references/products/`. |
+| OTT web references: screenshots, sketches or wireframes of other apps | Optional | Use them to tweak layout only. Visual language always stays the product's. |
+
+**Guardrails.** These protect the team's library and published work, so treat them as hard limits:
+- **Design-system file is read-only.** Read only the web components page named in the product profile. Never open its other pages; they hold mobile, tablet and TV components, and mixing them in would break the web output. Never create, edit or publish anything there.
+- **Reference-design files are read-only.**
+- **Write only on the target page.** New components are allowed, but only on the target page, placed next to the screens that use them. Never publish components or libraries. A designer moves new components into the library by hand.
+- If an action would touch anything outside the target page, stop and ask.
+
+## Load the Figma tooling first
+
+This skill writes to Figma through the Figma MCP `use_figma` tool. Before the first `use_figma` call, load Figma's own guidance, `skill://figma/figma-use/SKILL.md` and `skill://figma/figma-generate-design/SKILL.md`. Use the local `/figma-use` skill if one is installed, otherwise read them with `get_figma_skill`. Those skills cover the Plugin API rules: fonts, colours in 0–1, auto layout, returning node IDs. Ignoring them causes most failures. Call `create_session` once per task and pass the `sessionId` on every file call.
+
+Then read, in this order:
+1. `references/products/<product>.md`: file keys, component node IDs, tokens and business rules for the product.
+2. `references/web-layout-and-visual-language.md`: grid, page archetypes and visual style.
+3. `references/mobile-to-web-patterns.md`: how each mobile pattern becomes a web pattern.
+4. `references/flow-documentation.md`: boards, state headers, arrows, notes and "not needed on web" markers.
+5. `references/figma-build-recipes.md`: tested snippets for the repetitive parts (arrows, headers, notes, markers, images).
+
+## Workflow
+
+### 1. Read the mobile source
+
+- `get_metadata` on the mobile link to list the screens (frames) and their order. For a page or section, the flow order is usually left → right, then top → bottom. Arrows and labels in the mobile file are the best evidence of order.
+- `get_screenshot` each screen, around 800–1000px on the long edge, and look at it properly.
+- `get_comments` on the mobile file, and collect sticky notes and "Note for Developer" text on the mobile canvas. They often carry business rules you need to keep. The text sits in the TEXT nodes inside those frames.
+- For each screen, list its **sections** (header, hero, rails, lists, forms, CTAs), its **states** (empty, error, loading, selected, logged in or out, subscribed or not) and its **images** (posters, key art, avatars, logos).
+
+### 2. Plan the conversion
+
+Write a short **screen map** before building:
+
+```
+Flow: <name>  →  target: <page link>
+Step 1  Mobile "Home"  →  Web "Home – Logged out" (archetype: Home)
+        states: default · poster hover · CW card hover · CW options pop-up
+        mobile-only: bottom tab bar (→ side rail), pull-to-refresh (mark "not needed")
+Step 2  Mobile "Movie detail" → Web "Movie Details – Logged out" (archetype: Details)
+        ...
+Branches: "If logged in" → Step 4; "Skip" → Step 6
+New components needed: <list, or "none">
+```
+
+To build each line:
+- Pick the **web archetype** for each screen (Home, collection, grid, Details, modal over a page, full-page onboarding step). See the visual-language reference.
+- Translate every interaction with `references/mobile-to-web-patterns.md`. Bottom sheets become centred pop-ups unless the user says otherwise.
+- Add the **web-only states** a designer would draw: hover on cards, rail arrows on hover, hover-expanded posters, tooltips on icon buttons, open dropdowns and pop-ups.
+- Mark **mobile-only elements** (status bar, home indicator, bottom tab bar, swipe hints, pull-to-refresh, "rotate your phone", native share sheets). Don't silently drop them. Draw them on the board with the red "not needed on web" marker so the designer can see the decision.
+- If OTT references were provided, note which layout ideas you're borrowing and where.
+
+For a single screen, show the map in one message and go straight on. For a flow of more than about three screens, show the map and wait for a go-ahead; a wrong plan is cheaper to fix than a wrong board.
+
+### 3. Resolve components and images
+
+- **Components.** Map every section to components from the product's web library; the product profile lists them with node IDs. Get each component key with a **read-only** `use_figma` on the design-system file (`getNodeByIdAsync(id)` and its `.key`, or the parent set's key), then `importComponentByKeyAsync` / `importComponentSetByKeyAsync` in the target file. Read the instance's `componentProperties` before overriding text or variants. `search_design_system` is the fallback for anything not listed.
+- **Gaps.** When nothing fits, first try a variant or a combination of existing components. Only then build a **new local component** on the target page, in a "New Components – for review" section beside the board. Name it like the library's own components and give it a description saying what it is for. Read `figma-generate-library` before building a component set.
+- **Images.** Reuse posters, key art and avatars from the mobile design. Recipes are in `figma-build-recipes.md`. If an image cannot be carried over, use a neutral placeholder fill and list it in your report. Don't invent artwork.
+- **Copy.** Keep the mobile copy. Change it only where the web interaction changes meaning, for example "Tap to…" becomes "Click to…", and "Swipe" disappears.
+
+### 4. Build the board
+
+Build on the target page, away from existing content (Figma rule: never at 0,0 on top of other work).
+
+1. Create a **flow board**, a Figma Section styled as in `flow-documentation.md`, named after the flow.
+2. For each step, create the **1440-wide frame**, with `1024` height for viewport screens and taller for scrolling pages. Every frame gets:
+   - the **Browser & URL Controls** instance at (0,0), 1440×80, set to the right URL path;
+   - the **Web Navigation** side rail instance at (0,0), 90 wide, with the right variant: default, hover-expanded, or "not in focus" (dimmed) on details pages and behind pop-ups;
+   - content from x=120. Keep the right margin to x=1320 wherever it matters (View All, grids, details content, progress lines). Rails bleed off the right edge.
+3. Build sections top-down. Use auto layout inside sections and component instances wherever one exists. Bind to the product's variables and text styles instead of hardcoding values.
+4. Put a **state header** above every frame ("Logged out user", "Poster – hover", "Season dropdown open").
+5. Lay out **states and variations of a step vertically under it**: hover frames, open pop-ups, error states. Extra variations are welcome when they clarify behaviour.
+6. Draw **flow arrows** between steps, with labels for the action or condition ("Click on a content card", "If the user already has an account", "Skip"). Use **sub-sections** for alternative paths.
+7. Add **developer notes** for behaviour a static frame can't show: autoplay on hover, sort toggles, how many items, conditions for a pop-up. Carry over relevant mobile notes, reworded for web.
+8. Add **"not needed on web" markers** over the mobile-only elements you decided to drop or replace, each with a one-line reason.
+9. Put **new components** in their own section next to the board.
+
+### 5. Check your work
+
+Take one screenshot of each finished frame or the board (not every section), then fix what's wrong with targeted edits. Check:
+- The grid: content at x=120, nav 90, browser bar 80, consistent 60px gaps between sections and 24px gaps in rails.
+- No placeholder text left ("Title", "Button", "Lorem").
+- The fonts are the product's, not Inter, except Inter on annotation notes where the product profile says so.
+- Hover and pop-up frames exist for every interactive pattern you introduced, and every pop-up frame dims and blurs the page behind it.
+- Arrows connect frame to frame, and the step order reads cleanly left to right.
+- Every mobile-only element is either replaced or carries a red marker.
+- Nothing was written outside the target page.
+
+### 6. Report back
+
+Keep it short and useful to a designer:
+- a link to the board (target page with the board node ID);
+- the screen map as built, step by step;
+- **new components created** and where they sit, for the designer to review and publish;
+- **decisions worth a second look**: anything you interpreted, mobile-only items you marked, images you couldn't carry over, places where an OTT reference shaped the layout;
+- open questions, if any.
+
+## Revising from Figma comments
+
+When the user says they've left comments on a board:
+1. `get_comments` for the board's page. Each comment's `position.nodeId` + `x, y` locates the element inside a frame. Match it to the layer at that offset. Read the thread replies too.
+2. Restate each comment as a concrete change. Group comments that point at the same element. Comments are often terse ("get rid of this menu", "no cast on web"), so infer the intent, and look for the general preference behind it.
+3. Apply each change to **every frame that shows that element**: the main frame, its state clones, and frames in sub-boards. If the element is a local component, change the component.
+4. If a change creates new states (a new popover, a new menu), add state frames, headers and arrows for them.
+5. Update the board's documentation to match: notes, sticky rationale, and "not needed on web" markers.
+6. Record durable preferences in `references/mobile-to-web-patterns.md` ("Designer preferences learned from reviews") and the product profile, so the next conversion gets it right first time.
+7. Don't resolve or reply to the comments unless asked. Report each comment and what you did about it.
+
+## Using other-OTT references
+
+References tell you **layout and behaviour**, not style. Borrow structure: a hero arrangement, a grid density, where filters sit, how a player overlay is organised. Then render it with the product's components, colours and type. Say in a note which reference shaped which section ("Layout of the search results grid adapted from the reference screenshot provided").
+
+## When the product isn't PlayboxTV
+
+The workflow is product-agnostic. Product-specific facts live in `references/products/<product>.md`. For a new product, copy `references/products/playboxtv.md` as a template and fill it in from that product's web component page and reference designs. Don't reuse PlayboxTV's IDs or tokens. If no profile exists, ask for the web component library link and a few finished web screens, and build the profile first.
