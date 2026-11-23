@@ -125,6 +125,8 @@ When the user says they've left comments on a board:
 6. Record durable preferences in `references/mobile-to-web-patterns.md` ("Designer preferences learned from reviews") and the product profile, so the next conversion gets it right first time.
 7. Don't resolve or reply to the comments unless asked. Report each comment and what you did about it.
 
+**"Make a variation of this screen."** Build only that one screen, not the flow. Place it **beside** the original in a free spot on the same row, with a state header like "1 · Variation – icon-only controls (alternative to frame 1)" and a short developer note on what differs. If the difference lives in a component (a bar, a card), add it as a **variant of that component** (`combineAsVariants`) and switch the variation's instance. That keeps both options linked and existing screens unchanged. Leave the original frames as they are.
+
 ## Using other-OTT references
 
 References tell you **layout and behaviour**, not style. Borrow structure: a hero arrangement, a grid density, where filters sit, how a player overlay is organised. Then render it with the product's components, colours and type. Say in a note which reference shaped which section ("Layout of the search results grid adapted from the reference screenshot provided").
