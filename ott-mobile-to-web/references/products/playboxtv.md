@@ -73,7 +73,7 @@ Get keys with a read-only `use_figma` on the design-system file, then import the
 - `Speed` `3808:1873`: properties `Selected` (Yes/No), `Speed#…` (TEXT, e.g. "1.25x"), `Show Text#…` (BOOLEAN, shows "Normal").
 - `Settings` `3816:1885`: rows L/M/S × selected.
 - `Web Action Controller` `3902:1897`: player top-right controls. It imports as a set named "Action Controller" whose **default variant is Portrait**, so always set `Property 1 = Landscape`, `State = Expanded|Collapsed`, `Size = Large`. It has BOOLEAN toggles `Show Lock`, `Show Pinch in`, `Show Cast`, `Show Settings`, `Show Episodes`, `Show Volume`, `Show 1x`, `Show Share`, `Show Watchlist`, `Show Arrow`. **Don't use it on the web player.** The designer removed the top controller (no cast, no settings icon). Settings live in the local `Web Player Options Bar` instead (built 20 Nov on the "Web Design Test" board, not yet in the library).
-- **Local components awaiting library review** (page `1:41900`, section "New Components – for review"): Web Player Options Bar (Speed · Quality · Audio & Subtitles · Rate · Next Episode; variants `Labels=With text` / `Labels=Icon only`, where icon-only keeps "1x" and "Auto" and needs hover tooltips), Web Player Icon Button / Back · Volume · Fullscreen, Web Up Next Preview Card, Web Speed Menu. Reuse them for player work until they are published.
+- **Local components awaiting library review** (page `1:41900`, section "New Components – for review"): Web Player Options Bar (properties `Labels = With text | Icon only` and `Type = Series | Movie | Live | Stream`). Series = Episodes · Speed · Quality · Audio & Subtitles · Rate · Next Episode. Movie drops Episodes and Next Episode. Live = Quality only. Stream = Quality · Audio & Subtitles. **The designer chose `Labels = With text`.** Icon-only exists only as an alternative. Also: Web Player Icon Button / Pause (L), Web Player / Buffering Spinner, Web Player Icon Button / Back · Volume · Fullscreen, Web Up Next Preview Card, Web Speed Menu. Reuse them for player work until they are published.
 
 **Keys resolved so far** (import with `importComponentByKeyAsync` / `importComponentSetByKeyAsync`):
 | Component | Kind | Key |
@@ -132,6 +132,7 @@ Before building a screen of the same type, screenshot the matching reference:
 | Show details with episodes | `1:55499` · season dropdown open `1:56078` · partially watched `1:56383` |
 | Login to save watchlist pop-up | `1:55305` |
 | Onboarding board (flow arrows, labels, sub-flow) | section `1:64206` |
+| **Web video playback module (all screens, built 23 Nov)**: VOD, settings, ads, errors, Live, Streams | board `50:24606` on page `1:41900` |
 | Login with QR + phone | `1:67891` · OTP `1:67980` |
 | Profile selection | `1:67209` · preferences `1:66972`, `1:67049` |
 | Alternative login pop-up | `1:65158`, `1:65732` |

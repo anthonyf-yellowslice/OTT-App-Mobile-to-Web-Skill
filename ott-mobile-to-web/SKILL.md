@@ -114,6 +114,16 @@ Keep it short and useful to a designer:
 - **decisions worth a second look**: anything you interpreted, mobile-only items you marked, images you couldn't carry over, places where an OTT reference shaped the layout;
 - open questions, if any.
 
+## Converting a whole module
+
+When the user hands over a full mobile module (dozens of screens), work like this:
+1. **Inventory first.** List every top-level child of the module section, along with its position and visible text. The navy "Section" label frames name the groups (e.g. "Settings", "Error States"), and sticky notes and note frames carry the rules.
+2. **Triage each group** into *convert*, *not needed on web* (touch-only or rejected by the designer, such as cast, PiP, lock, pinch-zoom) or *covered elsewhere* (the module's own notes say so, or the screens are low-fi wireframes from another page). State this triage up front, so the user can catch a wrong call early.
+3. **One board, one row per group.** Each row is a sub-section with an 80pt title. Mobile references go on the left in a 2-column grid, each with a label and red markers. Web frames run to the right in 1740px steps, with states on a second level below. Developer notes go after the last frame. A final row collects the not-converted mobile screens, using red tags (not needed) or navy tags (covered elsewhere).
+4. **Template from the approved screen.** Clone the screen the designer already signed off on, swap its shared chrome for component instances, then derive every other frame from it. Express content-type differences as **component variants** (e.g. options bar `Type = Series / Movie / Live / Stream`), not as hand edits.
+5. **Reuse what's approved.** States already reviewed on an earlier board go in as copies. Pop-ups are built from the product's existing pop-up shells.
+6. **Arrows only where there's a real user action.** System-triggered states (errors, buffering, ads) get notes, not arrows. Route the arrows below the frames, with nested elbows that don't cross.
+
 ## Revising from Figma comments
 
 When the user says they've left comments on a board:
