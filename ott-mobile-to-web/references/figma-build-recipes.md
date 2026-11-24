@@ -20,6 +20,10 @@ Snippets for the repetitive parts of a board. They follow the `figma-use` rules:
 - **Watch for hidden stray layers in reference shells.** The PlayboxTV pop-up shells contain a hidden "Buttons - Desktop" instance with no visible label. Use the visible `Primary CTA` / `Secondary CTA` instances instead (notification pop-up `1:6082` / `1:6083`).
 - **Wide pop-ups from the shell.** Clone the shell, resize the card, set child constraints to MIN, move the corner graphic to `x = width − 115`, then set the outer dialog's `counterAxisSizingMode = 'AUTO'` so it hugs the wider card and stays centred.
 - **Time label vs. controls.** Long time strings ("1:02:10 / 2:40:30") collide with the volume button. Right-align the time to `volume.x − 16`, then end the scrubber 16px before the time.
+- **Recolouring a library icon instance.** Set fills only on its `VECTOR` / `BOOLEAN_OPERATION` descendants. Filling every node also paints the icon's frame background, and you get a solid square.
+- **Use the component's own slots.** The library toast already contains a hidden `Final Icons` slot. Make it visible and `swapComponent` it rather than adding a new icon layer.
+- **Hover states that sit behind an icon** belong inside the component (a `State` variant with the highlight below the icon). An overlay drawn on the frame would cover the icon.
+- **Re-stack notes after editing their text.** Developer notes are separate auto-layout frames positioned absolutely, so a longer note overlaps the next. Sort by `y` and re-place them with a 40px gap.
 - **Browser bar URL.** The instance has three editable TEXT layers (domain, path, tab name). Load their fonts via `getStyledTextSegments(['fontName'])`, then set the path, e.g. `/watch/special-ops/s1-e3`.
 
 ## Contents

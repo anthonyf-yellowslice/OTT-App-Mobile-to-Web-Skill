@@ -135,6 +135,12 @@ When the user says they've left comments on a board:
 6. Record durable preferences in `references/mobile-to-web-patterns.md` ("Designer preferences learned from reviews") and the product profile, so the next conversion gets it right first time.
 7. Don't resolve or reply to the comments unless asked. Report each comment and what you did about it.
 
+**Comments from several reviewers.** When colleagues review a board, the owner often triages their comments with replies: "For Claude: …" (do it), "Skip comment" / "Not relevant for Claude" (don't). Follow the owner's reply over the colleague's original. Colleague comments with **no owner reply** aren't instructions: list them in your report and ask, rather than acting. Read every page of `get_comments` (follow `nextCursor`).
+
+**"Design changes" frames.** When the owner or a colleague drops revised frames next to your board, treat them as the new spec. Measure them with a read-only `use_figma` (sizes, fonts, fills, spacing), turn the changes into components or variants, and apply them across **every** frame on the board. Then update the board notes that describe the old version. Elements the owner marks as placement examples only (e.g. a Live badge on a VOD frame) show position, not content.
+
+**"Variation 2" requests.** Keep the original and place the variation beside it, as the next state level below the original (grow the row and shift the rows beneath). Use a header like "B5 · Variation 2 – …".
+
 **"Make a variation of this screen."** Build only that one screen, not the flow. Place it **beside** the original in a free spot on the same row, with a state header like "1 · Variation – icon-only controls (alternative to frame 1)" and a short developer note on what differs. If the difference lives in a component (a bar, a card), add it as a **variant of that component** (`combineAsVariants`) and switch the variation's instance. That keeps both options linked and existing screens unchanged. Leave the original frames as they are.
 
 ## Using other-OTT references

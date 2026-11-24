@@ -77,7 +77,15 @@ Pick one per screen. Then follow its skeleton.
 **F. Player** (first built 20 Nov, board "Video Playback – Paused (Series) – Web"). Layout:
 - **Frame:** 1440×1024 with the browser bar. **No side rail** (immersive; pending designer confirmation). Video still full-bleed under the bar, with a dim (35% black when paused) plus top and bottom scrims.
 - **Insets** are 48px, not 120, because there's no rail.
-- **Top-left:** back button (46 circle). **Top-right is empty.** The designer removed the mobile top controller: no cast, no settings icon, no lock, no zoom.
+- **Revised layout (24 Nov, designer's "Design Changes" frames; this supersedes the bar described below):**
+  - **Title block:** show or film name (Title font, SemiBold 24) at y≈863, then a second line at y≈904 (Regular 18, #BBBFC7). For series the second line is "S1 E3 - Episode name"; for movies, "year · genres".
+  - **Controls:** local component `Web Player Controls`, right-aligned to 1392 at y≈879. It has three glass pills (white 10%, glass blur): **Episodes** (icon + label) · **icon group** (Speed, Quality, Audio & Subtitles, Rate as `Web Player Icon Item`s) · **Next Episode** (icon + label). `Type = Series / Movie / Live / Stream` controls which pills appear.
+  - **Quality icon** shows the selected quality: Auto / FHD (1080p) / HD (720p) / 480.
+  - **Hover / menu open:** a round highlight sits behind that icon (`State = Hover`), and its menu opens above it.
+  - **Live / Streaming badges** sit at the **top right** (x = 1392 − width, y ≈ 117). There's no "LIVE" time text, since the badge already says it.
+  - **Toast:** success toasts carry the library `check_circle_fill` icon on the left.
+  - **Next-episode autoplay:** same as mobile — a dimmed thumbnail with a white border, a grey translucent circle behind the Timer, and the show and episode right-aligned below. No dark card behind it.
+- **Top-left:** back button (46 circle). **Top-right is empty**, except for the Live / Streaming badges. The designer removed the mobile top controller: no cast, no settings icon, no lock, no zoom.
 - **Centre:** rewind 10 · play (Web Icon Button L) · forward 10, scaled ~1.6× from mobile.
 - **Bottom row 1:** title (Title font 28) at left. At right, the local component **Web Player Options Bar**: Speed 1x · Quality Auto · Audio & Subtitles · Rate · Next Episode.
 - **Report an issue** is *not* in the bar. It's the last row (flag icon) of the Quality and Audio & Subtitles popovers, below a divider. It opens a centred **report pop-up**, the standard modal shell cloned from the Continue Watching options pop-up: header "Report an issue" plus four issue rows, each with icon, title and description. Choosing an issue closes the pop-up and shows the success toast at top-centre.
