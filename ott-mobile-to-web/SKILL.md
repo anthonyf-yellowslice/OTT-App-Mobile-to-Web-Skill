@@ -139,6 +139,12 @@ When the user says they've left comments on a board:
 
 **"Design changes" frames.** When the owner or a colleague drops revised frames next to your board, treat them as the new spec. Measure them with a read-only `use_figma` (sizes, fonts, fills, spacing), turn the changes into components or variants, and apply them across **every** frame on the board. Then update the board notes that describe the old version. Elements the owner marks as placement examples only (e.g. a Live badge on a VOD frame) show position, not content.
 
+**Porting a mobile update onto existing web screens.** When the user links (a) a section of updated mobile screens with comments and (b) the web section to change, edit **only inside (b)**:
+- **Designers may have reworked your earlier frames.** Read the current structure first (new components, auto-layout rows, renamed layers) and build on it, not on your old version.
+- **Don't edit shared components that may be used elsewhere.** Add new elements *beside* them, e.g. wrap the instance and a new local component in an auto-layout group. Put any new local components in a "for review" area **inside the same section**.
+- **Match the section's own conventions** (header colours, fonts, spacing), even where they differ from the skill's defaults.
+- **Grow the section, and shift rows within it, to make room.** First check that nothing else on the page sits nearby.
+
 **"Variation 2" requests.** Keep the original and place the variation beside it, as the next state level below the original (grow the row and shift the rows beneath). Use a header like "B5 · Variation 2 – …".
 
 **"Make a variation of this screen."** Build only that one screen, not the flow. Place it **beside** the original in a free spot on the same row, with a state header like "1 · Variation – icon-only controls (alternative to frame 1)" and a short developer note on what differs. If the difference lives in a component (a bar, a card), add it as a **variant of that component** (`combineAsVariants`) and switch the variation's instance. That keeps both options linked and existing screens unchanged. Leave the original frames as they are.

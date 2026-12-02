@@ -24,6 +24,8 @@ Snippets for the repetitive parts of a board. They follow the `figma-use` rules:
 - **Use the component's own slots.** The library toast already contains a hidden `Final Icons` slot. Make it visible and `swapComponent` it rather than adding a new icon layer.
 - **Hover states that sit behind an icon** belong inside the component (a `State` variant with the highlight below the icon). An overlay drawn on the frame would cover the icon.
 - **Re-stack notes after editing their text.** Developer notes are separate auto-layout frames positioned absolutely, so a longer note overlaps the next. Sort by `y` and re-place them with a 40px gap.
+- **Library icons carry keyline/guide layers** (a "Keylines" instance, a bg rectangle, ellipses). After swapping or recolouring a `Final Icons` instance, hide the Keylines instance and ellipses and clear the bg fill. Otherwise guides show up in the render.
+- **`findOne(TEXT)` returns the first text in depth order,** which may sit inside a nested component. To edit a section's own label, filter direct `children` instead.
 - **Browser bar URL.** The instance has three editable TEXT layers (domain, path, tab name). Load their fonts via `getStyledTextSegments(['fontName'])`, then set the path, e.g. `/watch/special-ops/s1-e3`.
 
 ## Contents
