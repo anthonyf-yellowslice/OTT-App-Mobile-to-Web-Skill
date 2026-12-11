@@ -95,7 +95,7 @@ Import by key (`importComponentByKeyAsync` / `importComponentSetByKeyAsync`). Th
 | Web Secondary CTA | `4040:2253` | set | `47c0ceb1699edbfa72927a26c553fb313634325a` | Same matrix, grey 20%. `Show Left Icon#902:31`, `Show Right Icon#4068:11` |
 | Web Tertiary CTA | `4040:2281` | set | `854457e9a42a58c439321a34b1a2b29c117c40c5` | Underlined link, `States` only |
 | Web Icon Button | `3746:1813` | set | `ae4de9abfd382475b79713386ba5b7212625e0a4` | S 30 `3746:1820` · M 38 `3746:1817` · L 46 `3746:1814` · XL 64 `4437:18149`. It ships with a play icon; swap the icon to a `Final Icons` glyph. |
-| Web Rail Arrow | (found on the Home/Search boards) | set | `9c1845336d1a698af440aede3f11fe97a301113c` | Direction Left/Right, 46. It isn't on page `3286:888`, so confirm the key with `search_design_system` before use. |
+| Web Rail Arrow | not on page `3286:888`; used on the Home board `453:79865` and the Search board | set | `9c1845336d1a698af440aede3f11fe97a301113c` | Direction Left/Right, 46, white 10% + glass. **Essential: every horizontal rail gets these arrows on hover** (owner, 11 Dec). Import by key. If the import fails, copy an instance from the Home "Horizontal Rail Hover Interaction" section `453:79865`. Build it locally only as a last resort, to the same spec. |
 | Web tab | `3531:766` | set | `c8d930a869dd1efb2f7672a2ea335931fbe9c54b` | Large / Medium / Small × Selected/Default |
 | Tab Bar Rectangle - web | `3819:2056` | set | `f4348412867054aa518b199fd867a88530371233` | filter / quick-search pill, chip counters |
 | pills | `3623:1462` | set | `a446a5b8269f67caf0adb1e1aa7ae4c36fdddea8` | category pill, U/A rating, recent search |

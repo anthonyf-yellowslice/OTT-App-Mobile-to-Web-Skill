@@ -64,7 +64,7 @@ New components needed: <list, or "none">
 To build each line:
 - Pick the **web archetype** for each screen (Home, collection, grid, Details, modal over a page, full-page onboarding step). See the visual-language reference.
 - Translate every interaction with `references/mobile-to-web-patterns.md`. Bottom sheets become centred pop-ups unless the user says otherwise.
-- Add the **web-only states** a designer would draw: hover on cards, rail arrows on hover, hover-expanded posters, tooltips on icon buttons, open dropdowns and pop-ups.
+- Add the **web-only states** a designer would draw: hover on cards, rail arrows on hover (**essential** on every horizontal rail), hover-expanded posters, tooltips on icon buttons, open dropdowns and pop-ups.
 - Mark **mobile-only elements** (status bar, home indicator, bottom tab bar, swipe hints, pull-to-refresh, "rotate your phone", native share sheets). Don't silently drop them. Draw them on the board with the red "not needed on web" marker so the designer can see the decision.
 - If OTT references were provided, note which layout ideas you're borrowing and where.
 
@@ -101,6 +101,7 @@ Take one screenshot of each finished frame or the board (not every section), the
 - The grid: content at x=120, nav 90, browser bar 80, 60px gaps between sections (40 on Search), first content at y=140 on pages without a hero, and 24px gaps in rails.
 - Library components are used wherever one exists (CTAs, icon buttons, toasts, cards and their Hover variants, player controls). Icons come from the library icon set.
 - Hover cards float over their neighbours and don't push them.
+- Every horizontal rail has a rail-hover state with `Web Rail Arrow` buttons on edge scrims. These arrows are essential, so never leave them out.
 - The URL in every browser bar matches the page.
 - No placeholder text left ("Title", "Button", "Lorem").
 - The fonts are the product's, not Inter, except Inter on annotation notes where the product profile says so.

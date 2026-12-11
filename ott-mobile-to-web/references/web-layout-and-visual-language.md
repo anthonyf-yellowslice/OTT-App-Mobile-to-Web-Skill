@@ -321,7 +321,7 @@ These can't move in Figma, so draw them as separate state frames and add a note.
   | Upcoming | doesn't scale; the synopsis grows from 2 to 3 lines and the card grows 20 down |
   | OTT circle | 106% and lifts 6px |
 
-- **Rail hover:**
+- **Rail hover (essential, never skip):** every horizontal rail needs a rail-hover state frame showing its arrows.
   - `Web Rail Arrow` right at x=1354, left at x=40, vertically centred on the cards;
   - each arrow sits on an edge gradient scrim (right 192w before scrolling; 120 on each side after);
   - the left arrow appears only after scrolling;
