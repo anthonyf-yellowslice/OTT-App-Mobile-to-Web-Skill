@@ -1,12 +1,13 @@
 # Flow documentation on the canvas
 
-The team documents flows on the canvas so that a developer or PM can follow them without a walkthrough: steps left to right, states stacked under each step, arrows with plain-English labels, and notes where a static frame can't explain behaviour. Copy this exactly. Consistency across boards is the point. Measurements come from the PlayboxTV Onboarding board (`aRXE3kMS0ZuwAoRqxpOE8C`, section `1:64206`). Code for each piece is in `figma-build-recipes.md`.
+The team documents flows on the canvas so that a developer or PM can follow them without a walkthrough: steps left to right, states stacked under each step, arrows with plain-English labels, and notes where a static frame can't explain behaviour. Copy this exactly. Consistency across boards is the point. Measurements come from the finalised PlayboxTV Search and Playback boards (`aRXE3kMS0ZuwAoRqxpOE8C`, `453:136767` and `453:126472`). Some finished boards (Movie and Show details) use thinner white arrows and smaller notes. **Don't copy those: this file's style is the standard.** Code for each piece is in `figma-build-recipes.md`.
 
 ## Board
 
 - **Flow board** = a Figma **Section**, fill `#444444`, 1px white stroke at 10% opacity. Name it after the flow plus the date, e.g. `Search Flow – 20 Nov`.
 - Leave ~200px padding inside the board around the content.
-- **Alternative path / sub-flow** = a nested Section, fill `#777777`, with a big title text just above it (Inter Regular 80, white), e.g. "Alternative Login Flow".
+- A whole module can sit in an outer wrapper Section (fill `#9a9a9a`) named "<Module> | Web <date>", holding one `#444` board per row group.
+- **Alternative path / sub-flow / grouped states** = a nested Section, fill `#777777` (`#5f5f5f` also appears for grouped elements like "Navigation Elements"), with a big title text just above it (Inter Regular 80, white), e.g. "Alternative Login Flow".
 - A single-screen conversion still gets a board. It's just smaller: the screen plus its states.
 
 ## Layout of steps
@@ -15,11 +16,15 @@ The team documents flows on the canvas so that a developer or PM can follow them
 - **States and variations** of a step stack **vertically** beneath it, ~200–300px apart, in this order: default → hover states → open dropdowns/popovers → pop-ups → error/edge states.
 - Scrolling pages are tall. Put the next step's frame top-aligned with the previous one, not centred.
 - Put each frame's **state header** directly above it.
+- **Hover pairs** (default → hover) run **left → right**: the default frame, a ~400px arrow labelled "Hover on card", then the hover frame, with notes to the right. Hover frames can be 1440-wide crops of just the section (no browser bar or nav).
+- **Variant boards** (the same page for different users: Pre-login → Unsubscribed → Lower tier → Highest tier → With ads) sit side by side about 2400 apart, with **no arrows** between them. The state headers explain the difference.
 
 ## State header (above every frame)
 
 - A 1440×91 frame, fill `#202532`, with a white label (Kumbh Sans SemiBold 20, or Inter SemiBold 20 if Kumbh Sans isn't available) left-aligned at x=40, vertically centred.
 - It sits ~110px above its frame (header bottom to frame top).
+- **Amber headers** (`#d49200`) mark plan / subscription states (Login to watch, Subscribe, Upgrade). Group those frames in a sub-section.
+- One header may **span a whole row** of related states (e.g. "Rating Content" across four frames). Add a small label above the one frame that shows a special state ("Hover State").
 - Label the user state or interaction: "Logged out user", "Poster – hover", "Season dropdown open", "Unsubscribed user", "Error – invalid OTP".
 
 ## Arrows
@@ -47,12 +52,15 @@ The team documents flows on the canvas so that a developer or PM can follow them
 
 ## Sticky notes (optional, for design rationale)
 
-- A ~475 wide rectangle, peach fill `#FFE2C8`, radius 4, dark text (Inter Regular 24) with 24 padding. Connect it to its element with a short line.
+- A ~475 wide rectangle, peach fill `#FFE2C8`, **radius 0**, black text (Inter Semi Bold 20) with 24 padding.
+- Connect it to its element with an **orange (`#FF8E6C`) 1.5px line ending in a hollow 19px circle** on the element.
 - Use it for "why" notes aimed at designers. Use developer notes for "how it behaves".
 
 ## "Not needed on web" marker
 
 Used when a mobile element is dropped or replaced on web. The designer wants to *see* the decision, not discover that something vanished.
+
+**Always keep mobile references and these markers on your boards.** The designer strips them only when preparing the final client submission. That step isn't yours, so don't imitate the stripped finals.
 - **Keep the mobile element visible on the board.** Either place the mobile screen (screenshot or copy of the mobile frame) at the start of the step, or recreate just the element beside the web frame.
 - Draw a **red rectangle above it** (on a higher layer, covering it): fill `#FF0000` at 15% opacity, 4px solid `#FF0000` stroke, radius 8.
 - Attach a red tag at its top-left: fill `#FF0000`, white Inter SemiBold 20 text, e.g. "Not needed on web: replaced by side navigation".

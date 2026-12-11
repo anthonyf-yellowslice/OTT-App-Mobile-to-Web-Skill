@@ -10,12 +10,13 @@ The guiding idea: on web the user has a **cursor that can hover**, a **big scree
 |---|---|---|
 | Bottom tab bar | Left side rail (90), expands to 198 with labels on hover. The active item is crimson. | every screen |
 | Top app bar with back arrow | Back = circle ← button at top-left of the content column. No app bar. | details pages |
-| Top app bar with title | Page title (36) in the content column, or `Header web` "Title · Tabs" | All OTTs, Upcoming |
+| Top app bar with title | Page title (SemiBold 32) inline with a back circle at (120,140), or `Header web` "Title · Tabs" | All OTTs, Upcoming, Sports View All |
 | Hamburger / "More" menu | Items move into the side rail. Account items go into the Profile rail item. | – |
 | Status bar, home indicator, notch | Drop. Mark "not needed on web". | – |
-| Splash with logo | Full-page centred step, or skip entirely if web lands on Home | Onboarding |
+| Splash with logo | "Login to PlayboxTV" landing (side rail visible, centred logo, title, CTA, Help and Support top-right). Later steps drop the side rail. | Onboarding |
 | Segmented control / scrollable top tabs | Underline text tabs | Upcoming, details tabs |
 | Horizontal chip filters | Same chips, all visible in one row when they fit. Filter icon button at the right of the row. | Header web · Filters |
+| Sticky top tabs that hide on scroll | Tabs in the hero. Scrolling down hides them; scrolling up shows a sticky tab bar under the browser bar. | Sports |
 
 ## Content browsing
 
@@ -24,10 +25,11 @@ The guiding idea: on web the user has a **cursor that can hover**, a **big scree
 | Horizontal swipe rail (2.5 cards visible) | Rail with 6–7 cards visible, bleeding off the right edge. Arrow buttons on hover. | Home |
 | Vertical list of cards | Wrap grid in the 1200 column (3–6 columns depending on card size) | Upcoming, More Like This |
 | Tap card → details | Hover = enlarged card with quick actions (Watch Now, ⊕, genres, synopsis). Click = details. | Top Picks For You |
-| Long-press card for options | Hover shows a ⋮ kebab, and click opens the options pop-up | Continue Watching |
+| Long-press card / ⋮ for options | ⋮ on the card. Click opens an **anchored `web Hover Menu`** beside it, not a centred pop-up. | Continue Watching |
 | Hero carousel with dots | Full-bleed hero with a thumbnail strip (bottom-right). The active thumb is enlarged. | Home hero |
 | Auto-play preview on focus/scroll | Auto-play on hover, with a note | Stream rails |
-| "See all" arrow row | "View All" underlined link right-aligned at x=1320 | OTT panel |
+| "See all" arrow row | "View All" (`Web Tertiary CTA` or Medium 18) right-aligned at x=1320 | OTT panel |
+| Recent searches list | Rail of `Horizontal small` cards with the title **below** (more cards visible). No play icon, no arrow. | Search |
 | Pull to refresh | Drop. Mark "not needed on web". | – |
 | Infinite scroll list | Grid + scroll. Rails scroll horizontally with arrows. | – |
 
@@ -35,9 +37,12 @@ The guiding idea: on web the user has a **cursor that can hover**, a **big scree
 
 | Mobile | Web | Seen in |
 |---|---|---|
-| Bottom sheet / action sheet | **Centred pop-up** with floating × above (default, unless the user asks otherwise) | CW options, Redirect |
+| Bottom sheet / action sheet | **Centred pop-up** with floating × above (default, unless the user asks otherwise). Per-item action sheets on a card become an anchored menu instead. | Redirect, CW options |
 | Bottom sheet with a long list | Pop-up with list rows, or an anchored dropdown if it's a picker tied to a button | Choose language & OTT; Season dropdown |
 | Native picker / wheel | Anchored dropdown list under its trigger, with scrollbar and selected highlight | Season dropdown |
+| Filter bottom sheet | **Panel anchored under the filter button** (right edge 1320), with `Settings` rows, toggles, Cancel / Apply. Applied filters = **red dot** on the filter button. | Search |
+| Full-screen Terms / Privacy page | Scrolling pop-up in the standard shell | Onboarding |
+| Full-screen voice-search listening | Crimson listening card with × above, over `Overlay - web`. A blocked mic shows an error toast. | Search |
 | Full-screen modal (login, permission) | Pop-up over the page that triggered it | Login to save watchlist, Allow notifications |
 | Toast / snackbar at the bottom | `Web Message toast` at top-centre | Preferences |
 | Native share sheet | Share icon button → small popover with copy link / social options (build locally) | – |
@@ -62,7 +67,9 @@ The guiding idea: on web the user has a **cursor that can hover**, a **big scree
 | Poster/trailer at top, info below | Trailer **is** the full-bleed hero. Info stack overlays it at left. Progress line + mute. | Movie details |
 | Stacked CTA buttons | One state-driven primary + row of icon buttons (⊕, share, heart) | Movie details |
 | Expandable "Read more" synopsis | Max 3 lines in the hero. Full details under "Cast & More". | Movie details |
-| Season picker sheet + episode list | Crimson season dropdown + sort toggle + episode rows (thumbnail, title, duration, synopsis) | Show details |
+| Season picker sheet + episode list | `Season` trigger + sort (icon + "Latest") + episode rows (thumbnail, title, duration, synopsis) | Show details |
+| Episodes sheet inside the player | **Centred Episodes modal** (996×707): seasons left, episodes right, "Now playing" in red | Player |
+| Maturity rating overlay | Top-left badge for 2s after the controls hide | Player |
 | Cast carousel | Cast cards row (180w portraits) + "More Details" key–value columns | Cast & More |
 | Player portrait/landscape toggle | Drop. Mark "not needed on web". | – |
 | Player gestures (double-tap seek, swipe volume) | Visible controls + keyboard note (Space play/pause, ←/→ seek, F fullscreen, M mute) | – |
@@ -75,6 +82,9 @@ The guiding idea: on web the user has a **cursor that can hover**, a **big scree
 
 - **Surface options directly.** On web, show options as visible controls that open in one click, instead of hiding them behind a gear, kebab or tabbed panel. A kebab is still fine for per-item actions on cards (Continue Watching).
 - **Rare actions don't get a top-level slot.** Frequent settings sit in the bar. Infrequent actions related to them (Report an issue) go at the bottom of the related menus, and open a centred pop-up when they need more than one click.
+- **Library first.** Use library components and `Final Icons` only. Refer to the design-system components for styling instead of inventing new looks. If a local build turns out to duplicate a library part, swap it.
+- **Keep cards lean.** Drop extra CTAs the card doesn't need (e.g. no View Details on the exact-match card; no play icon or arrow on recent-search cards).
+- **Keep indicators simple.** An applied or active state is a small red dot, as on notifications. Don't recolour the whole button or add a count.
 - **Cut what's not needed.** Don't carry a mobile control over "just in case". If the web doesn't need it (cast, lock, zoom, brightness), drop it and mark it on the mobile reference.
 
 ## When nothing here fits

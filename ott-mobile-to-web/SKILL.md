@@ -72,7 +72,8 @@ For a single screen, show the map in one message and go straight on. For a flow 
 
 ### 3. Resolve components and images
 
-- **Components.** Map every section to components from the product's web library; the product profile lists them with node IDs. Get each component key with a **read-only** `use_figma` on the design-system file (`getNodeByIdAsync(id)` and its `.key`, or the parent set's key), then `importComponentByKeyAsync` / `importComponentSetByKeyAsync` in the target file. Read the instance's `componentProperties` before overriding text or variants. `search_design_system` is the fallback for anything not listed.
+- **Library first.** The library grows from your own earlier builds: designers publish the local components you made. So before building anything, check the product's web components page for a published version, using `search_design_system` or a read-only key lookup. Prefer it over any local copy, including the old "for review" copies on earlier boards.
+- **Components.** Map every section to components from the product's web library; the product profile lists them with node IDs and keys. Get each component key with a **read-only** `use_figma` on the design-system file (`getNodeByIdAsync(id)` and its `.key`, or the parent set's key), then `importComponentByKeyAsync` / `importComponentSetByKeyAsync` in the target file. Read the instance's `componentProperties` before overriding text or variants. `search_design_system` is the fallback for anything not listed.
 - **Gaps.** When nothing fits, first try a variant or a combination of existing components. Only then build a **new local component** on the target page, in a "New Components – for review" section beside the board. Name it like the library's own components and give it a description saying what it is for. Read `figma-generate-library` before building a component set.
 - **Images.** Reuse posters, key art and avatars from the mobile design. Recipes are in `figma-build-recipes.md`. If an image cannot be carried over, use a neutral placeholder fill and list it in your report. Don't invent artwork.
 - **Copy.** Keep the mobile copy. Change it only where the web interaction changes meaning, for example "Tap to…" becomes "Click to…", and "Swipe" disappears.
@@ -83,12 +84,12 @@ Build on the target page, away from existing content (Figma rule: never at 0,0 o
 
 1. Create a **flow board**, a Figma Section styled as in `flow-documentation.md`, named after the flow.
 2. For each step, create the **1440-wide frame**, with `1024` height for viewport screens and taller for scrolling pages. Every frame gets:
-   - the **Browser & URL Controls** instance at (0,0), 1440×80, set to the right URL path;
-   - the **Web Navigation** side rail instance at (0,0), 90 wide, with the right variant: default, hover-expanded, or "not in focus" (dimmed) on details pages and behind pop-ups;
-   - content from x=120. Keep the right margin to x=1320 wherever it matters (View All, grids, details content, progress lines). Rails bleed off the right edge.
-3. Build sections top-down. Use auto layout inside sections and component instances wherever one exists. Bind to the product's variables and text styles instead of hardcoding values.
+   - the **Browser & URL Controls** instance at (0,0), 1440×80, with the URL set to the page's **real path** (never leave a copied or default path);
+   - the **Web Navigation** side rail instance at (0,0), 90 wide, with the right variant: default, hover-expanded, or "not in focus" (dimmed) on details pages. A pop-up keeps whatever variant the page beneath it uses. The player and onboarding step screens have no rail;
+   - content from **x=120, always**. Heroes, banners, upsell blocks, player controls and rails all start there. Keep the right margin to x=1320 wherever it matters (View All, grids, details content, progress lines). Rails bleed off the right edge.
+3. Make the screen frame a vertical auto-layout (gap 60, or 40 on Search), with the browser bar and nav absolutely positioned. Build sections top-down. Use auto layout inside sections and component instances wherever one exists. Bind to the product's variables and text styles instead of hardcoding values.
 4. Put a **state header** above every frame ("Logged out user", "Poster – hover", "Season dropdown open").
-5. Lay out **states and variations of a step vertically under it**: hover frames, open pop-ups, error states. Extra variations are welcome when they clarify behaviour.
+5. Lay out **states and variations of a step vertically under it**: open pop-ups, error states. **Hover pairs** run left to right. **Variant boards** (one page for different users) sit side by side with no arrows. Extra variations are welcome when they clarify behaviour, and some are expected (e.g. Continue Watching in both horizontal and vertical cards).
 6. Draw **flow arrows** between steps, with labels for the action or condition ("Click on a content card", "If the user already has an account", "Skip"). Use **sub-sections** for alternative paths.
 7. Add **developer notes** for behaviour a static frame can't show: autoplay on hover, sort toggles, how many items, conditions for a pop-up. Carry over relevant mobile notes, reworded for web.
 8. Add **"not needed on web" markers** over the mobile-only elements you decided to drop or replace, each with a one-line reason.
@@ -97,7 +98,10 @@ Build on the target page, away from existing content (Figma rule: never at 0,0 o
 ### 5. Check your work
 
 Take one screenshot of each finished frame or the board (not every section), then fix what's wrong with targeted edits. Check:
-- The grid: content at x=120, nav 90, browser bar 80, consistent 60px gaps between sections and 24px gaps in rails.
+- The grid: content at x=120, nav 90, browser bar 80, 60px gaps between sections (40 on Search), first content at y=140 on pages without a hero, and 24px gaps in rails.
+- Library components are used wherever one exists (CTAs, icon buttons, toasts, cards and their Hover variants, player controls). Icons come from the library icon set.
+- Hover cards float over their neighbours and don't push them.
+- The URL in every browser bar matches the page.
 - No placeholder text left ("Title", "Button", "Lorem").
 - The fonts are the product's, not Inter, except Inter on annotation notes where the product profile says so.
 - Hover and pop-up frames exist for every interactive pattern you introduced, and every pop-up frame dims and blurs the page behind it.
@@ -119,7 +123,7 @@ Keep it short and useful to a designer:
 When the user hands over a full mobile module (dozens of screens), work like this:
 1. **Inventory first.** List every top-level child of the module section, along with its position and visible text. The navy "Section" label frames name the groups (e.g. "Settings", "Error States"), and sticky notes and note frames carry the rules.
 2. **Triage each group** into *convert*, *not needed on web* (touch-only or rejected by the designer, such as cast, PiP, lock, pinch-zoom) or *covered elsewhere* (the module's own notes say so, or the screens are low-fi wireframes from another page). State this triage up front, so the user can catch a wrong call early.
-3. **One board, one row per group.** Each row is a sub-section with an 80pt title. Mobile references go on the left in a 2-column grid, each with a label and red markers. Web frames run to the right in 1740px steps, with states on a second level below. Developer notes go after the last frame. A final row collects the not-converted mobile screens, using red tags (not needed) or navy tags (covered elsewhere).
+3. **One board, one row per group.** Each row is a sub-section with an 80pt title. Mobile references go on the left (always keep them: the designer strips them only for the final client submission) in a 2-column grid, each with a label and red markers. Web frames run to the right in 1740px steps, with states on a second level below. Developer notes go after the last frame. A final row collects the not-converted mobile screens, using red tags (not needed) or navy tags (covered elsewhere).
 4. **Template from the approved screen.** Clone the screen the designer already signed off on, swap its shared chrome for component instances, then derive every other frame from it. Express content-type differences as **component variants** (e.g. options bar `Type = Series / Movie / Live / Stream`), not as hand edits.
 5. **Reuse what's approved.** States already reviewed on an earlier board go in as copies. Pop-ups are built from the product's existing pop-up shells.
 6. **Arrows only where there's a real user action.** System-triggered states (errors, buffering, ads) get notes, not arrows. Route the arrows below the frames, with nested elbows that don't cross.
@@ -148,6 +152,10 @@ When the user says they've left comments on a board:
 **"Variation 2" requests.** Keep the original and place the variation beside it, as the next state level below the original (grow the row and shift the rows beneath). Use a header like "B5 · Variation 2 – …".
 
 **"Make a variation of this screen."** Build only that one screen, not the flow. Place it **beside** the original in a free spot on the same row, with a state header like "1 · Variation – icon-only controls (alternative to frame 1)" and a short developer note on what differs. If the difference lives in a component (a bar, a card), add it as a **variant of that component** (`combineAsVariants`) and switch the variation's instance. That keeps both options linked and existing screens unchanged. Leave the original frames as they are.
+
+## Learning from finalised boards
+
+When the user shares boards the designer has finalised from your earlier output, study them read-only, module by module. Compare them against these references: grid, components, visual style, board conventions, and comments (including resolved ones on the older pages). Then propose skill updates and questions **before** editing the skill, and don't publish the skill until the user agrees. Finished boards are cleaned for client submission (no mobile references or markers) and can contain slips (odd x offsets, copied URLs, wrong time displays). Ask before turning an oddity into a rule.
 
 ## Using other-OTT references
 
